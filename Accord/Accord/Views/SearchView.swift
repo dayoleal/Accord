@@ -32,6 +32,10 @@ struct SearchView: View {
             }
             .scrollContentBackground(.hidden)
             .searchable(text: $viewModel.searchText, prompt: "Procure por um perfume")
+            .task(id: viewModel.searchText) {
+                await viewModel.search()
+            }
+            .errorAlert(message: $viewModel.errorMessage)
             .background(
                 Image("back.search")
                     .resizable()

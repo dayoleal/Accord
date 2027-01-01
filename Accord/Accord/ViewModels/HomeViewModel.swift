@@ -12,14 +12,18 @@ import Foundation
 final class HomeViewModel: ObservableObject {
 
     /// Perfumes shown in the first carousel.
-    let perfumes: [Card]
+    @Published private(set) var perfumes: [Card] = []
 
     /// Olfactory families shown in the 3D carousel.
-    let families: [Family]
+    @Published private(set) var families: [Family] = []
 
     /// Olfactory notes shown in the last list.
-    let notes: [NoteCard]
+    @Published private(set) var notes: [NoteCard] = []
 
+    /// Message to show when the content cannot be loaded.
+    @Published var errorMessage: String?
+
+    private let catalog: CatalogProviding
     private let notifications: NotificationScheduling
 
     /// Creates the view model.
@@ -28,10 +32,24 @@ final class HomeViewModel: ObservableObject {
     ///   - catalog: Where the home content comes from.
     ///   - notifications: Used to ask for the notification permission.
     init(catalog: CatalogProviding, notifications: NotificationScheduling) {
-        self.perfumes = catalog.perfumes
-        self.families = catalog.families
-        self.notes = catalog.notes
+        self.catalog = catalog
         self.notifications = notifications
+    }
+
+    /// Loads the content, unless it is already on screen.
+    func load() async {
+        guard perfumes.isEmpty else { return }
+
+        do {
+            async let firstPage = catalog.fetchPerfumes(matching: .all, page: 0)
+            async let families = catalog.fetchFamilies()
+            async let notes = catalog.fetchNotes()
+            (self.perfumes, self.families, self.notes) = try await (firstPage.perfumes, families, notes)
+        } catch is CancellationError {
+            // The user left the screen. The content loads when they come back.
+        } catch {
+            errorMessage = error.localizedDescription
+        }
     }
 
     /// Asks the user for permission to send notifications.

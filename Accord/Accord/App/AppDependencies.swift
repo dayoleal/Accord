@@ -116,6 +116,7 @@ struct AppDependencies {
     /// Builds the view model of a perfume grid.
     ///
     /// - Parameter filter: Which perfumes the grid shows.
+    @MainActor
     func makePerfumeSectionViewModel(filter: PerfumeFilter) -> PerfumeSectionViewModel {
         PerfumeSectionViewModel(filter: filter, catalog: catalog)
     }
