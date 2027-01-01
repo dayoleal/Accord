@@ -27,6 +27,9 @@ enum PerfumeFilter: Equatable {
     /// Matches perfumes that belong to the given olfactory family.
     case family(Family.ID)
 
+    /// Matches perfumes whose name contains the given text, ignoring case and diacritics.
+    case name(String)
+
     /// Evaluates the filter against a perfume.
     ///
     /// - Parameter card: The perfume to be evaluated.
@@ -39,6 +42,8 @@ enum PerfumeFilter: Equatable {
             return card.hasNote(id)
         case .family(let id):
             return card.hasFamily(id)
+        case .name(let text):
+            return card.name.localizedStandardContains(text)
         }
     }
 }
