@@ -19,24 +19,32 @@ enum Fixtures {
     static func card(
         name: String = "Poison",
         brand: String = "Dior",
-        accord: [String] = ["fruity.sy", "woody.sy"],
+        families: [String] = ["fruity", "woody"],
         top: [String] = ["rose"],
-        middle: [String] = ["wood"],
-        heart: [String] = ["vanilla"]
+        heart: [String] = ["wood"],
+        base: [String] = ["vanilla"]
     ) -> Card {
         Card(
-            perfume: name.lowercased(),
+            id: name.lowercased(),
+            image: name.lowercased(),
             name: name,
             brand: brand,
             description: "Description of \(name)",
-            accord: accord,
-            accordSearch: accord,
-            top: top,
-            middle: middle,
-            heart: heart,
+            families: families.map(family),
+            top: top.map(note),
+            heart: heart.map(note),
+            base: base.map(note),
             width: 100,
             height: 150
         )
+    }
+
+    static func family(_ id: String) -> Family {
+        Family(id: id, image: "\(id).dy", name: id.capitalized, symbol: "\(id).sy", trailing: 200)
+    }
+
+    static func note(_ id: String) -> NoteCard {
+        NoteCard(id: id, image: id, name: id.capitalized, width: 90, height: 90)
     }
 
     static let draft = ReviewDraft(

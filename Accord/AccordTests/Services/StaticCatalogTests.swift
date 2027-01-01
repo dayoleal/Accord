@@ -35,18 +35,18 @@ final class StaticCatalogTests: XCTestCase {
         XCTAssertTrue(catalog.searchPerfumes(named: "zzzz").isEmpty)
     }
 
-    func testFilterByAccordOnlyReturnsPerfumesOfThatFamily() {
-        let result = catalog.filteredPerfumes(by: .accord("woody.sy"))
+    func testFilterByFamilyOnlyReturnsPerfumesOfThatFamily() {
+        let result = catalog.filteredPerfumes(by: .family("woody"))
 
         XCTAssertFalse(result.isEmpty)
-        XCTAssertTrue(result.allSatisfy { $0.accord.contains("woody.sy") })
+        XCTAssertTrue(result.allSatisfy { $0.hasFamily("woody") })
     }
 
     func testFilterByNoteOnlyReturnsPerfumesWithThatNote() {
         let result = catalog.filteredPerfumes(by: .note("wood"))
 
         XCTAssertFalse(result.isEmpty)
-        XCTAssertTrue(result.allSatisfy { $0.contains(note: "wood") })
+        XCTAssertTrue(result.allSatisfy { $0.hasNote("wood") })
     }
 
     func testFilterAllReturnsTheWholeCatalog() {
@@ -61,35 +61,16 @@ final class StaticCatalogTests: XCTestCase {
         XCTAssertFalse(catalog.notes.isEmpty)
     }
 
-    func testPerfumeNamesAreUnique() {
-        let names = catalog.perfumes.map(\.name)
-
-        XCTAssertEqual(Set(names).count, names.count)
-    }
-
-    func testEveryPerfumeHasAHumanReadableNamePerAccord() {
-        for perfume in catalog.perfumes {
-            XCTAssertEqual(perfume.accord.count, perfume.accordSearch.count, perfume.name)
+    func testIdentifiersAreUnique() {
+        for ids in [catalog.perfumes.map(\.id), catalog.families.map(\.id), catalog.notes.map(\.id)] {
+            XCTAssertEqual(Set(ids).count, ids.count)
         }
     }
 
-    func testEveryAccordUsedByAPerfumeBelongsToAFamily() {
-        let familyAccords = Set(catalog.families.map(\.accord))
-
+    func testEveryFamilyAndNoteOfAPerfumeIsInTheCatalog() {
         for perfume in catalog.perfumes {
-            for accord in perfume.accord {
-                XCTAssertTrue(familyAccords.contains(accord), "\(perfume.name) uses unknown accord \(accord)")
-            }
-        }
-    }
-
-    func testEveryNoteUsedByAPerfumeExists() {
-        let noteImages = Set(catalog.notes.map(\.image))
-
-        for perfume in catalog.perfumes {
-            for note in perfume.allNotes {
-                XCTAssertTrue(noteImages.contains(note), "\(perfume.name) uses unknown note \(note)")
-            }
+            XCTAssertTrue(perfume.families.allSatisfy(catalog.families.contains), perfume.name)
+            XCTAssertTrue(perfume.allNotes.allSatisfy(catalog.notes.contains), perfume.name)
         }
     }
 
@@ -98,13 +79,11 @@ final class StaticCatalogTests: XCTestCase {
 
         var imageNames = Set<String>()
         for perfume in catalog.perfumes {
-            imageNames.insert(perfume.perfume)
-            imageNames.formUnion(perfume.accord)
-            imageNames.formUnion(perfume.allNotes)
+            imageNames.insert(perfume.image)
         }
         for family in catalog.families {
             imageNames.insert(family.image)
-            imageNames.insert(family.accord)
+            imageNames.insert(family.symbol)
         }
         for note in catalog.notes {
             imageNames.insert(note.image)

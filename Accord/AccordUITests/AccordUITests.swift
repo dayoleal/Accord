@@ -66,7 +66,7 @@ final class AccordUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Explorar Perfumes"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["Famílias Olfativas"].exists)
 
-        let card = app.element(AccessibilityID.perfumeCard("serrasins"))
+        let card = app.element(AccessibilityID.perfumeCard("serge-lutens-sarrasins"))
         XCTAssertTrue(card.waitForExistence(timeout: 5))
         card.tap()
 

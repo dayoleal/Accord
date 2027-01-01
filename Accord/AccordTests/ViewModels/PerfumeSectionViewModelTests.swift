@@ -11,13 +11,13 @@ import XCTest
 final class PerfumeSectionViewModelTests: XCTestCase {
 
     private let catalog = FakeCatalog(perfumes: [
-        Fixtures.card(name: "A", accord: ["floral.sy"], top: ["rose"], middle: [], heart: []),
-        Fixtures.card(name: "B", accord: ["woody.sy"], top: [], middle: ["musk"], heart: []),
-        Fixtures.card(name: "C", accord: ["floral.sy", "woody.sy"], top: [], middle: [], heart: ["rose"])
+        Fixtures.card(name: "A", families: ["floral"], top: ["rose"], heart: [], base: []),
+        Fixtures.card(name: "B", families: ["woody"], top: [], heart: ["musk"], base: []),
+        Fixtures.card(name: "C", families: ["floral", "woody"], top: [], heart: [], base: ["rose"])
     ])
 
-    func testFiltersByAccord() {
-        let sut = PerfumeSectionViewModel(filter: .accord("floral.sy"), catalog: catalog)
+    func testFiltersByFamily() {
+        let sut = PerfumeSectionViewModel(filter: .family("floral"), catalog: catalog)
 
         XCTAssertEqual(sut.perfumes.map(\.name), ["A", "C"])
     }

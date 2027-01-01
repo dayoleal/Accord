@@ -10,8 +10,8 @@ import XCTest
 
 final class PerfumeFilterTests: XCTestCase {
 
-    private let floralRose = Fixtures.card(name: "A", accord: ["floral.sy"], top: ["rose"], middle: [], heart: [])
-    private let woodyMusk = Fixtures.card(name: "B", accord: ["woody.sy"], top: [], middle: ["musk"], heart: [])
+    private let floralRose = Fixtures.card(name: "A", families: ["floral"], top: ["rose"], heart: [], base: [])
+    private let woodyMusk = Fixtures.card(name: "B", families: ["woody"], top: [], heart: ["musk"], base: [])
 
     func testAllMatchesEverything() {
         XCTAssertTrue(PerfumeFilter.all.matches(floralRose))
@@ -24,14 +24,14 @@ final class PerfumeFilterTests: XCTestCase {
         XCTAssertTrue(PerfumeFilter.note("musk").matches(woodyMusk))
     }
 
-    func testAccordFilter() {
-        XCTAssertTrue(PerfumeFilter.accord("floral.sy").matches(floralRose))
-        XCTAssertFalse(PerfumeFilter.accord("floral.sy").matches(woodyMusk))
+    func testFamilyFilter() {
+        XCTAssertTrue(PerfumeFilter.family("floral").matches(floralRose))
+        XCTAssertFalse(PerfumeFilter.family("floral").matches(woodyMusk))
     }
 
-    func testEmptyNoteOrAccordMatchesNothing() {
+    func testEmptyNoteOrFamilyMatchesNothing() {
         // The old implementation used "" to mean "no filter"; now it is just a value that matches nothing.
         XCTAssertFalse(PerfumeFilter.note("").matches(floralRose))
-        XCTAssertFalse(PerfumeFilter.accord("").matches(floralRose))
+        XCTAssertFalse(PerfumeFilter.family("").matches(floralRose))
     }
 }
