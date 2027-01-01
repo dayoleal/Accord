@@ -28,6 +28,7 @@ Everything that talks to the outside world hides behind a protocol:
 | Protocol | Production implementation | Responsibility |
 | --- | --- | --- |
 | ``CatalogProviding`` | ``StaticCatalog`` | Perfumes, families and notes |
+| ``APIClient`` | ``URLSessionAPIClient`` | Requests to the Accord API |
 | ``ReviewRepository`` | ``CoreDataReviewRepository`` | Saving, editing and deleting reviews |
 | ``ScheduledNotificationStore`` | ``CoreDataScheduledNotificationStore`` | Remembering which notifications were scheduled |
 | ``UserNotificationCenter`` | ``SystemUserNotificationCenter`` | Delivering local notifications |

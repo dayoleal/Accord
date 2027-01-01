@@ -67,12 +67,12 @@
       <BuildableProductRunnable
          runnableDebuggingMode = "0">
          <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "84D162022E25668300F727DB"
-               BuildableName = "Accord.app"
-               BlueprintName = "Accord"
-               ReferencedContainer = "container:Accord.xcodeproj">
-            </BuildableReference>
+            BuildableIdentifier = "primary"
+            BlueprintIdentifier = "84D162022E25668300F727DB"
+            BuildableName = "Accord.app"
+            BlueprintName = "Accord"
+            ReferencedContainer = "container:Accord.xcodeproj">
+         </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
    <ProfileAction
@@ -84,12 +84,12 @@
       <BuildableProductRunnable
          runnableDebuggingMode = "0">
          <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "84D162022E25668300F727DB"
-               BuildableName = "Accord.app"
-               BlueprintName = "Accord"
-               ReferencedContainer = "container:Accord.xcodeproj">
-            </BuildableReference>
+            BuildableIdentifier = "primary"
+            BlueprintIdentifier = "84D162022E25668300F727DB"
+            BuildableName = "Accord.app"
+            BlueprintName = "Accord"
+            ReferencedContainer = "container:Accord.xcodeproj">
+         </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>
    <AnalyzeAction

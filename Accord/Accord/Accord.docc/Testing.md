@@ -19,12 +19,15 @@ real services with doubles from `TestDoubles.swift`:
 | `SpyNotificationScheduler` | ``NotificationScheduling`` |
 | `FakeCatalog` | ``CatalogProviding`` |
 
+``URLSessionAPIClient`` is tested with `StubURLProtocol`, which answers its requests without using the network.
+
 The Core Data implementations are tested against `PersistenceController(inMemory: true)`, which gives each test a clean store.
 
 The suite covers:
 
 - models and filters (``Card``, ``PerfumeFilter``, ``Season``, ``ReviewItem``);
 - the catalog, including a check that every image name it references exists in `Assets.xcassets`;
+- ``URLSessionAPIClient`` and the JSON of the API;
 - every view model;
 - ``ReminderSchedule`` and ``NotificationService``;
 - the Core Data repository and store;
