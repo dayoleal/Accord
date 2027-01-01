@@ -55,6 +55,12 @@ picture and <doc:Testing> to learn how the unit and UI tests are organized.
 - ``StaticCatalog``
 - ``CatalogData``
 
+### API
+
+- ``APIClient``
+- ``URLSessionAPIClient``
+- ``APIError``
+
 ### Reviews and persistence
 
 - ``PersistenceController``
