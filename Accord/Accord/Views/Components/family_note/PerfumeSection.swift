@@ -29,5 +29,5 @@ struct PerfumeSection: View {
 }
 
 #Preview {
-    PerfumeSection(viewModel: AppDependencies.preview.makePerfumeSectionViewModel(filter: .accord("fruity.sy")))
+    PerfumeSection(viewModel: AppDependencies.preview.makePerfumeSectionViewModel(filter: .family("fruity")))
 }

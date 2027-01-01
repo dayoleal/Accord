@@ -21,7 +21,7 @@ struct NoteDisplayView: View {
                 ScrollView(.vertical) {
                     NoteBannerView(note: note)
 
-                    PerfumeSection(viewModel: dependencies.makePerfumeSectionViewModel(filter: .note(note.image)))
+                    PerfumeSection(viewModel: dependencies.makePerfumeSectionViewModel(filter: .note(note.id)))
                 }
             }
             .ignoresSafeArea()

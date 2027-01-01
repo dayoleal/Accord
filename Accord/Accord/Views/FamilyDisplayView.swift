@@ -21,7 +21,7 @@ struct FamilyDisplayView: View {
                 ScrollView(.vertical) {
                     FamilyBannerView(family: family)
 
-                    PerfumeSection(viewModel: dependencies.makePerfumeSectionViewModel(filter: .accord(family.accord)))
+                    PerfumeSection(viewModel: dependencies.makePerfumeSectionViewModel(filter: .family(family.id)))
                 }
                 .padding(.bottom, 10)
                 .scrollIndicators(.hidden)

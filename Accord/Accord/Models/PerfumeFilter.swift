@@ -13,7 +13,7 @@ import Foundation
 /// implementation with an explicit, type-safe description of what is being filtered.
 ///
 /// ```swift
-/// let floral = PerfumeFilter.accord("floral.sy")
+/// let floral = PerfumeFilter.family("floral")
 /// let withRose = catalog.perfumes.filter(floral.matches)
 /// ```
 enum PerfumeFilter: Equatable {
@@ -21,11 +21,11 @@ enum PerfumeFilter: Equatable {
     /// Matches every perfume.
     case all
 
-    /// Matches perfumes that contain the given note (asset name) at any level of the pyramid.
-    case note(String)
+    /// Matches perfumes that contain the given note at any level of the pyramid.
+    case note(NoteCard.ID)
 
-    /// Matches perfumes that belong to the given olfactory family (symbol asset name).
-    case accord(String)
+    /// Matches perfumes that belong to the given olfactory family.
+    case family(Family.ID)
 
     /// Evaluates the filter against a perfume.
     ///
@@ -35,10 +35,10 @@ enum PerfumeFilter: Equatable {
         switch self {
         case .all:
             return true
-        case .note(let note):
-            return card.contains(note: note)
-        case .accord(let accord):
-            return card.hasAccord(accord)
+        case .note(let id):
+            return card.hasNote(id)
+        case .family(let id):
+            return card.hasFamily(id)
         }
     }
 }

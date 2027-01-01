@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-/// The olfactory pyramid of a perfume: top, middle and base notes.
+/// The olfactory pyramid of a perfume: top, heart and base notes.
 struct PerfumeNotesView: View {
 
     /// The perfume whose notes are displayed.
@@ -17,8 +17,8 @@ struct PerfumeNotesView: View {
         VStack(alignment: .leading, spacing: 40) {
             HStack(spacing: 50) {
                 Text("Topo:")
-                ForEach(perfume.top, id: \.self) { note in
-                    Image(note)
+                ForEach(perfume.top) { note in
+                    Image(note.image)
                         .resizable()
                         .frame(width: 90, height: 90)
                 }
@@ -26,8 +26,8 @@ struct PerfumeNotesView: View {
 
             HStack(spacing: 50) {
                 Text("Meio:")
-                ForEach(perfume.middle, id: \.self) { note in
-                    Image(note)
+                ForEach(perfume.heart) { note in
+                    Image(note.image)
                         .resizable()
                         .frame(width: 90, height: 90)
                 }
@@ -35,8 +35,8 @@ struct PerfumeNotesView: View {
 
             HStack(spacing: 50) {
                 Text("Base:")
-                ForEach(perfume.heart, id: \.self) { note in
-                    Image(note)
+                ForEach(perfume.base) { note in
+                    Image(note.image)
                         .resizable()
                         .frame(width: 90, height: 90)
                 }

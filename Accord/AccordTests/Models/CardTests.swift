@@ -11,28 +11,24 @@ import XCTest
 final class CardTests: XCTestCase {
 
     func testAllNotesKeepsPyramidOrder() {
-        let card = Fixtures.card(top: ["rose", "orchid"], middle: ["musk"], heart: ["amber"])
+        let card = Fixtures.card(top: ["rose", "orchid"], heart: ["musk"], base: ["amber"])
 
-        XCTAssertEqual(card.allNotes, ["rose", "orchid", "musk", "amber"])
+        XCTAssertEqual(card.allNotes.map(\.id), ["rose", "orchid", "musk", "amber"])
     }
 
-    func testContainsNoteLooksAtEveryLevel() {
-        let card = Fixtures.card(top: ["rose"], middle: ["musk"], heart: ["amber"])
+    func testHasNoteLooksAtEveryLevel() {
+        let card = Fixtures.card(top: ["rose"], heart: ["musk"], base: ["amber"])
 
-        XCTAssertTrue(card.contains(note: "rose"))
-        XCTAssertTrue(card.contains(note: "musk"))
-        XCTAssertTrue(card.contains(note: "amber"))
-        XCTAssertFalse(card.contains(note: "peach"))
+        XCTAssertTrue(card.hasNote("rose"))
+        XCTAssertTrue(card.hasNote("musk"))
+        XCTAssertTrue(card.hasNote("amber"))
+        XCTAssertFalse(card.hasNote("peach"))
     }
 
-    func testHasAccord() {
-        let card = Fixtures.card(accord: ["floral.sy", "woody.sy"])
+    func testHasFamily() {
+        let card = Fixtures.card(families: ["floral", "woody"])
 
-        XCTAssertTrue(card.hasAccord("floral.sy"))
-        XCTAssertFalse(card.hasAccord("citric.sy"))
-    }
-
-    func testEachCardGetsItsOwnIdentifier() {
-        XCTAssertNotEqual(Fixtures.card().id, Fixtures.card().id)
+        XCTAssertTrue(card.hasFamily("floral"))
+        XCTAssertFalse(card.hasFamily("citric"))
     }
 }

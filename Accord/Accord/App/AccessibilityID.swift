@@ -57,9 +57,9 @@ enum AccessibilityID {
 
     /// The card of a perfume in the home carousel.
     ///
-    /// - Parameter perfume: The bottle asset name (for example `"serrasins"`).
-    static func perfumeCard(_ perfume: String) -> String {
-        "perfume-card-\(perfume)"
+    /// - Parameter id: The identifier of the perfume (for example `"dior-poison"`).
+    static func perfumeCard(_ id: String) -> String {
+        "perfume-card-\(id)"
     }
 
     /// The button of a season in the review form.
