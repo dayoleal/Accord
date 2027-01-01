@@ -75,10 +75,32 @@ enum Fixtures {
 
 // MARK: - Catalog
 
+/// A catalog with predictable content, which can also be told to fail.
 struct FakeCatalog: CatalogProviding {
     var perfumes: [Card] = []
     var families: [Family] = []
     var notes: [NoteCard] = []
+    var pageSize = 20
+    var error: Error?
+
+    private var content: StaticCatalog {
+        StaticCatalog(perfumes: perfumes, families: families, notes: notes, pageSize: pageSize)
+    }
+
+    func fetchPerfumes(matching filter: PerfumeFilter, page: Int) async throws -> PerfumePage {
+        if let error { throw error }
+        return try await content.fetchPerfumes(matching: filter, page: page)
+    }
+
+    func fetchFamilies() async throws -> [Family] {
+        if let error { throw error }
+        return families
+    }
+
+    func fetchNotes() async throws -> [NoteCard] {
+        if let error { throw error }
+        return notes
+    }
 }
 
 // MARK: - Reviews

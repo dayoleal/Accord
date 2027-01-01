@@ -17,36 +17,52 @@ final class SearchViewModelTests: XCTestCase {
         Fixtures.card(name: "Feerie")
     ])
 
-    func testHasNoResultsWhileTheFieldIsEmpty() {
+    func testHasNoResultsWhileTheFieldIsEmpty() async {
         let sut = SearchViewModel(catalog: catalog)
+
+        await sut.search()
 
         XCTAssertTrue(sut.results.isEmpty)
     }
 
-    func testResultsFollowTheSearchText() {
+    func testResultsFollowTheSearchText() async {
         let sut = SearchViewModel(catalog: catalog)
 
         sut.searchText = "p"
+        await sut.search()
         XCTAssertEqual(sut.results.map(\.name), ["Poison", "Plum de Velours"])
 
         sut.searchText = "poison"
+        await sut.search()
         XCTAssertEqual(sut.results.map(\.name), ["Poison"])
     }
 
-    func testNoMatchGivesNoResults() {
+    func testNoMatchGivesNoResults() async {
         let sut = SearchViewModel(catalog: catalog)
 
         sut.searchText = "xyz"
+        await sut.search()
 
         XCTAssertTrue(sut.results.isEmpty)
     }
 
-    func testClearingTheFieldClearsTheResults() {
+    func testClearingTheFieldClearsTheResults() async {
         let sut = SearchViewModel(catalog: catalog)
         sut.searchText = "poison"
+        await sut.search()
 
         sut.searchText = ""
+        await sut.search()
 
         XCTAssertTrue(sut.results.isEmpty)
+    }
+
+    func testFailureShowsAMessage() async {
+        let sut = SearchViewModel(catalog: FakeCatalog(error: APIError.unreachable))
+
+        sut.searchText = "poison"
+        await sut.search()
+
+        XCTAssertEqual(sut.errorMessage, APIError.unreachable.errorDescription)
     }
 }

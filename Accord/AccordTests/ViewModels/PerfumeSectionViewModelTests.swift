@@ -8,6 +8,7 @@
 import XCTest
 @testable import Accord
 
+@MainActor
 final class PerfumeSectionViewModelTests: XCTestCase {
 
     private let catalog = FakeCatalog(perfumes: [
@@ -16,21 +17,53 @@ final class PerfumeSectionViewModelTests: XCTestCase {
         Fixtures.card(name: "C", families: ["floral", "woody"], top: [], heart: [], base: ["rose"])
     ])
 
-    func testFiltersByFamily() {
+    func testFiltersByFamily() async {
         let sut = PerfumeSectionViewModel(filter: .family("floral"), catalog: catalog)
 
+        await sut.load()
+
         XCTAssertEqual(sut.perfumes.map(\.name), ["A", "C"])
     }
 
-    func testFiltersByNote() {
+    func testFiltersByNote() async {
         let sut = PerfumeSectionViewModel(filter: .note("rose"), catalog: catalog)
 
+        await sut.load()
+
         XCTAssertEqual(sut.perfumes.map(\.name), ["A", "C"])
     }
 
-    func testAllReturnsEverything() {
+    func testLoadsTheNextPageOnlyAfterTheLastPerfume() async {
+        var catalog = catalog
+        catalog.pageSize = 2
+        let sut = PerfumeSectionViewModel(filter: .all, catalog: catalog)
+        await sut.load()
+        XCTAssertEqual(sut.perfumes.map(\.name), ["A", "B"])
+
+        await sut.loadMore(after: sut.perfumes[0])
+        XCTAssertEqual(sut.perfumes.map(\.name), ["A", "B"])
+
+        await sut.loadMore(after: sut.perfumes[1])
+        XCTAssertEqual(sut.perfumes.map(\.name), ["A", "B", "C"])
+
+        await sut.loadMore(after: sut.perfumes[2])
+        XCTAssertEqual(sut.perfumes.map(\.name), ["A", "B", "C"])
+    }
+
+    func testComingBackToTheScreenDoesNotLoadAgain() async {
         let sut = PerfumeSectionViewModel(filter: .all, catalog: catalog)
 
+        await sut.load()
+        await sut.load()
+
         XCTAssertEqual(sut.perfumes.count, 3)
+    }
+
+    func testFailureShowsAMessage() async {
+        let sut = PerfumeSectionViewModel(filter: .all, catalog: FakeCatalog(error: APIError.timedOut))
+
+        await sut.load()
+
+        XCTAssertEqual(sut.errorMessage, APIError.timedOut.errorDescription)
     }
 }

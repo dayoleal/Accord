@@ -11,7 +11,7 @@ import XCTest
 @MainActor
 final class HomeViewModelTests: XCTestCase {
 
-    func testExposesTheCatalogContent() {
+    func testLoadsTheCatalogContent() async {
         let catalog = FakeCatalog(
             perfumes: [Fixtures.card(name: "A"), Fixtures.card(name: "B")],
             families: [.sample],
@@ -20,9 +20,30 @@ final class HomeViewModelTests: XCTestCase {
 
         let sut = HomeViewModel(catalog: catalog, notifications: SpyNotificationScheduler())
 
+        await sut.load()
+
         XCTAssertEqual(sut.perfumes.map(\.name), ["A", "B"])
         XCTAssertEqual(sut.families, [.sample])
         XCTAssertEqual(sut.notes, [.sample])
+    }
+
+    func testFailureShowsAMessage() async {
+        let catalog = FakeCatalog(error: APIError.offline)
+        let sut = HomeViewModel(catalog: catalog, notifications: SpyNotificationScheduler())
+
+        await sut.load()
+
+        XCTAssertTrue(sut.perfumes.isEmpty)
+        XCTAssertEqual(sut.errorMessage, APIError.offline.errorDescription)
+    }
+
+    func testLeavingTheScreenIsNotAnError() async {
+        let catalog = FakeCatalog(error: CancellationError())
+        let sut = HomeViewModel(catalog: catalog, notifications: SpyNotificationScheduler())
+
+        await sut.load()
+
+        XCTAssertNil(sut.errorMessage)
     }
 
     func testRequestsNotificationPermission() async {

@@ -14,7 +14,7 @@ struct HomeView: View {
 
     /// Creates the home tab.
     ///
-    /// - Parameter viewModel: Provides the content and asks for the notification permission.
+    /// - Parameter viewModel: Loads the content and asks for the notification permission.
     init(viewModel: HomeViewModel) {
         _viewModel = StateObject(wrappedValue: viewModel)
     }
@@ -26,15 +26,22 @@ struct HomeView: View {
 
                     PerfumeScrollView(cards: viewModel.perfumes)
 
-                    FamilyScrollView(families: viewModel.families)
+                    // The carousel needs to know the number of families when it is created.
+                    if !viewModel.families.isEmpty {
+                        FamilyScrollView(families: viewModel.families)
+                    }
 
                     NoteScrollView(notes: viewModel.notes)
 
                 }
             }
             .task {
+                await viewModel.load()
+            }
+            .task {
                 await viewModel.requestNotificationPermission()
             }
+            .errorAlert(message: $viewModel.errorMessage)
         }
         .scrollIndicators(.hidden)
     }

@@ -29,6 +29,13 @@ final class PerfumeFilterTests: XCTestCase {
         XCTAssertFalse(PerfumeFilter.family("floral").matches(woodyMusk))
     }
 
+    func testNameFilterIgnoresCaseAndDiacritics() {
+        let perfume = Fixtures.card(name: "Âmbar Noir")
+
+        XCTAssertTrue(PerfumeFilter.name("ambar").matches(perfume))
+        XCTAssertFalse(PerfumeFilter.name("rosa").matches(perfume))
+    }
+
     func testEmptyNoteOrFamilyMatchesNothing() {
         // The old implementation used "" to mean "no filter"; now it is just a value that matches nothing.
         XCTAssertFalse(PerfumeFilter.note("").matches(floralRose))

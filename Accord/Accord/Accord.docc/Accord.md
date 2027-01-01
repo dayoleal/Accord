@@ -32,6 +32,7 @@ picture and <doc:Testing> to learn how the unit and UI tests are organized.
 - ``Family``
 - ``NoteCard``
 - ``PerfumeFilter``
+- ``PerfumePage``
 - ``Season``
 - ``ReviewDraft``
 - ``ReviewItem``
