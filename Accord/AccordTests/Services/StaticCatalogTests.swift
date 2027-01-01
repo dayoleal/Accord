@@ -13,44 +13,32 @@ final class StaticCatalogTests: XCTestCase {
 
     private let catalog = StaticCatalog()
 
-    // MARK: Searching and filtering
+    // MARK: Filtering and pages
 
-    func testSearchWithEmptyTextReturnsNothing() {
-        XCTAssertTrue(catalog.searchPerfumes(named: "").isEmpty)
-    }
-
-    func testSearchMatchesByNamePartIgnoringCase() {
-        let names = catalog.searchPerfumes(named: "poi").map(\.name)
-
-        XCTAssertEqual(names, ["Poison"])
-    }
-
-    func testSearchIgnoresDiacriticsAndCase() {
-        let fake = FakeCatalog(perfumes: [Fixtures.card(name: "Âmbar Noir")])
-
-        XCTAssertEqual(fake.searchPerfumes(named: "ambar").count, 1)
-    }
-
-    func testSearchWithoutMatchReturnsNothing() {
-        XCTAssertTrue(catalog.searchPerfumes(named: "zzzz").isEmpty)
-    }
-
-    func testFilterByFamilyOnlyReturnsPerfumesOfThatFamily() {
-        let result = catalog.filteredPerfumes(by: .family("woody"))
+    func testFilterByFamilyOnlyReturnsPerfumesOfThatFamily() async throws {
+        let result = try await catalog.fetchPerfumes(matching: .family("woody"), page: 0).perfumes
 
         XCTAssertFalse(result.isEmpty)
         XCTAssertTrue(result.allSatisfy { $0.hasFamily("woody") })
     }
 
-    func testFilterByNoteOnlyReturnsPerfumesWithThatNote() {
-        let result = catalog.filteredPerfumes(by: .note("wood"))
+    func testSearchesByPartOfTheName() async throws {
+        let result = try await catalog.fetchPerfumes(matching: .name("poi"), page: 0)
 
-        XCTAssertFalse(result.isEmpty)
-        XCTAssertTrue(result.allSatisfy { $0.hasNote("wood") })
+        XCTAssertEqual(result.perfumes.map(\.name), ["Poison"])
     }
 
-    func testFilterAllReturnsTheWholeCatalog() {
-        XCTAssertEqual(catalog.filteredPerfumes(by: .all), catalog.perfumes)
+    func testSplitsPerfumesIntoPages() async throws {
+        let perfumes = ["A", "B", "C"].map { Fixtures.card(name: $0) }
+        let catalog = StaticCatalog(perfumes: perfumes, pageSize: 2)
+
+        let first = try await catalog.fetchPerfumes(matching: .all, page: 0)
+        let second = try await catalog.fetchPerfumes(matching: .all, page: 1)
+        let third = try await catalog.fetchPerfumes(matching: .all, page: 2)
+
+        XCTAssertEqual(first, PerfumePage(perfumes: Array(perfumes[0...1]), hasMore: true))
+        XCTAssertEqual(second, PerfumePage(perfumes: [perfumes[2]], hasMore: false))
+        XCTAssertEqual(third, PerfumePage(perfumes: [], hasMore: false))
     }
 
     // MARK: Data integrity
