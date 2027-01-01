@@ -33,7 +33,7 @@ struct CardView: View {
                         .foregroundStyle(.lilac)
                         .padding(.top, 150)
 
-                    Image(card.perfume)
+                    Image(card.image)
                         .resizable()
                         .frame(width: card.width, height: card.height)
                 }
@@ -47,7 +47,7 @@ struct CardView: View {
                     .italic()
             }
         }
-        .accessibilityIdentifier(AccessibilityID.perfumeCard(card.perfume))
+        .accessibilityIdentifier(AccessibilityID.perfumeCard(card.id))
     }
 }
 

@@ -11,11 +11,11 @@ import Foundation
 /// An olfactory family, such as *Floral* or *Amadeirado*.
 ///
 /// Families are displayed in the home carousel and are used to filter the perfume catalog
-/// through ``PerfumeFilter/accord(_:)``.
+/// through ``PerfumeFilter/family(_:)``.
 struct Family: Identifiable, Hashable {
 
-    /// Unique identifier used by SwiftUI.
-    var id: UUID = UUID()
+    /// Identifier of the family in the API, such as `"floral"`. It never changes.
+    var id: String
 
     /// Name of the *detailed* picture in the asset catalog (`.dy` suffix).
     var image: String
@@ -23,9 +23,8 @@ struct Family: Identifiable, Hashable {
     /// Name displayed to the user.
     var name: String
 
-    /// Name of the *symbol* picture (`.sy` suffix). It is also the value stored in ``Card/accord``,
-    /// which is what links a family to its perfumes.
-    var accord: String
+    /// Name of the *symbol* picture (`.sy` suffix) in the asset catalog.
+    var symbol: String
 
     /// Trailing padding, in points, used to position the title over the banner image.
     var trailing: CGFloat

@@ -14,11 +14,10 @@ import Foundation
 /// through ``PerfumeFilter/note(_:)``.
 struct NoteCard: Identifiable, Hashable {
 
-    /// Unique identifier used by SwiftUI.
-    var id: UUID = UUID()
+    /// Identifier of the note in the API, such as `"rose"`. It never changes.
+    var id: String
 
-    /// Name of the picture in the asset catalog. It is also the value stored in
-    /// ``Card/top``, ``Card/middle`` and ``Card/heart``, which links a note to its perfumes.
+    /// Name of the picture in the asset catalog.
     var image: String
 
     /// Name displayed to the user.

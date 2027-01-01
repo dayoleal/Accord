@@ -15,12 +15,12 @@ struct PerfumeBannerView: View {
 
     var body: some View {
         VStack(spacing: 20) {
-            Image(perfume.perfume)
+            Image(perfume.image)
                 .resizable()
                 .frame(width: 180, height: 280)
             HStack(spacing: 60) {
-                ForEach(perfume.accord, id: \.self) { accord in
-                    Image(accord)
+                ForEach(perfume.families) { family in
+                    Image(family.symbol)
                         .resizable()
                         .frame(width: 40, height: 40)
                 }

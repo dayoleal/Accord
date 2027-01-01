@@ -13,24 +13,14 @@ import Foundation
 /// `Card` is the main domain model of the app. It is a plain value type that knows nothing about
 /// SwiftUI, so it can be created freely in unit tests and previews.
 ///
-/// ## Asset names
-///
-/// Several properties hold *names of images* stored in `Assets.xcassets` rather than the images
-/// themselves:
-///
-/// - ``perfume`` is the bottle picture (for example `"serrasins"`).
-/// - ``accord`` contains the *symbol* version of each olfactory family, identified by the `.sy` suffix
-///   (for example `"gourmand.sy"`).
-/// - ``top``, ``middle`` and ``heart`` contain note names (for example `"rose"`).
-///
 /// - SeeAlso: ``CatalogProviding`` to learn how cards are loaded.
 struct Card: Identifiable, Hashable {
 
-    /// Unique identifier used by SwiftUI and by the catalog to tell perfumes apart.
-    var id: UUID = UUID()
+    /// Identifier of the perfume in the API, such as `"dior-poison"`. It never changes.
+    var id: String
 
     /// Name of the bottle image in the asset catalog.
-    var perfume: String
+    var image: String
 
     /// Commercial name of the perfume, displayed in lists and in the detail screen.
     var name: String
@@ -41,20 +31,17 @@ struct Card: Identifiable, Hashable {
     /// Free text that describes the scent. Written in Brazilian Portuguese.
     var description: String
 
-    /// Asset names of the olfactory families that define this perfume (symbol version, `.sy`).
-    var accord: [String]
+    /// The olfactory families that define this perfume.
+    var families: [Family]
 
-    /// Human readable names of the olfactory families, aligned index by index with ``accord``.
-    var accordSearch: [String]
+    /// The top (first impression) notes.
+    var top: [NoteCard]
 
-    /// Asset names of the top (first impression) notes.
-    var top: [String]
+    /// The heart notes.
+    var heart: [NoteCard]
 
-    /// Asset names of the middle notes.
-    var middle: [String]
-
-    /// Asset names of the heart (base) notes.
-    var heart: [String]
+    /// The base notes.
+    var base: [NoteCard]
 
     /// Width, in points, used to draw the bottle image.
     var width: CGFloat
@@ -65,24 +52,22 @@ struct Card: Identifiable, Hashable {
 
 extension Card {
 
-    /// Every note of the perfume, in pyramid order: top, middle and heart.
-    var allNotes: [String] {
-        top + middle + heart
+    /// Every note of the perfume, in pyramid order: top, heart and base.
+    var allNotes: [NoteCard] {
+        top + heart + base
     }
 
     /// Checks whether the perfume has a given note in any level of its pyramid.
     ///
-    /// - Parameter note: The asset name of the note (for example `"rose"`).
-    /// - Returns: `true` if the note is part of the top, middle or heart notes.
-    func contains(note: String) -> Bool {
-        allNotes.contains(note)
+    /// - Parameter id: The identifier of the note (for example `"rose"`).
+    func hasNote(_ id: NoteCard.ID) -> Bool {
+        allNotes.contains { $0.id == id }
     }
 
     /// Checks whether the perfume belongs to a given olfactory family.
     ///
-    /// - Parameter accord: The asset name of the family symbol (for example `"floral.sy"`).
-    /// - Returns: `true` if the family is listed in ``accord``.
-    func hasAccord(_ accord: String) -> Bool {
-        self.accord.contains(accord)
+    /// - Parameter id: The identifier of the family (for example `"floral"`).
+    func hasFamily(_ id: Family.ID) -> Bool {
+        families.contains { $0.id == id }
     }
 }
